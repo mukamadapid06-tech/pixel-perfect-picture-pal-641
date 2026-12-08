@@ -19,11 +19,13 @@ import { Route as AuthenticatedSekolahBerandaRouteImport } from './routes/_authe
 import { Route as AuthenticatedSekolahKeuanganRouteRouteImport } from './routes/_authenticated/_sekolah/keuangan/route'
 import { Route as AuthenticatedSekolahLaporanRouteImport } from './routes/_authenticated/_sekolah/laporan'
 import { Route as AuthenticatedSekolahNilaiRouteImport } from './routes/_authenticated/_sekolah/nilai'
+import { Route as AuthenticatedSekolahPengaturanRouteImport } from './routes/_authenticated/_sekolah/pengaturan'
 import { Route as AuthenticatedSekolahAbsensiIndexRouteImport } from './routes/_authenticated/_sekolah/absensi/index'
 import { Route as AuthenticatedSekolahAbsensiRekapRouteImport } from './routes/_authenticated/_sekolah/absensi/rekap'
 import { Route as AuthenticatedSekolahKeuanganIndexRouteImport } from './routes/_authenticated/_sekolah/keuangan/index'
 import { Route as AuthenticatedSekolahKeuanganBayarRouteImport } from './routes/_authenticated/_sekolah/keuangan/bayar'
 import { Route as AuthenticatedSekolahKeuanganKasRouteImport } from './routes/_authenticated/_sekolah/keuangan/kas'
+import { Route as AuthenticatedSekolahKeuanganTagihanRouteImport } from './routes/_authenticated/_sekolah/keuangan/tagihan'
 import { Route as AuthenticatedSekolahSiswaIndexRouteImport } from './routes/_authenticated/_sekolah/siswa/index'
 import { Route as AuthenticatedSekolahSiswaImporRouteImport } from './routes/_authenticated/_sekolah/siswa/impor'
 import { Route as AuthenticatedSekolahSiswaNaikKelasRouteImport } from './routes/_authenticated/_sekolah/siswa/naik-kelas'
@@ -82,6 +84,12 @@ const AuthenticatedSekolahNilaiRoute =
     path: '/nilai',
     getParentRoute: () => AuthenticatedSekolahRouteRoute,
   } as any)
+const AuthenticatedSekolahPengaturanRoute =
+  AuthenticatedSekolahPengaturanRouteImport.update({
+    id: '/pengaturan',
+    path: '/pengaturan',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
 const AuthenticatedSekolahAbsensiIndexRoute =
   AuthenticatedSekolahAbsensiIndexRouteImport.update({
     id: '/absensi/',
@@ -110,6 +118,12 @@ const AuthenticatedSekolahKeuanganKasRoute =
   AuthenticatedSekolahKeuanganKasRouteImport.update({
     id: '/kas',
     path: '/kas',
+    getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganTagihanRoute =
+  AuthenticatedSekolahKeuanganTagihanRouteImport.update({
+    id: '/tagihan',
+    path: '/tagihan',
     getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
   } as any)
 const AuthenticatedSekolahSiswaIndexRoute =
@@ -146,9 +160,11 @@ export interface FileRoutesByFullPath {
   '/beranda': typeof AuthenticatedSekolahBerandaRoute
   '/laporan': typeof AuthenticatedSekolahLaporanRoute
   '/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/pengaturan': typeof AuthenticatedSekolahPengaturanRoute
   '/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
   '/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
   '/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/keuangan/tagihan': typeof AuthenticatedSekolahKeuanganTagihanRoute
   '/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
   '/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
   '/absensi/': typeof AuthenticatedSekolahAbsensiIndexRoute
@@ -164,9 +180,11 @@ export interface FileRoutesByTo {
   '/beranda': typeof AuthenticatedSekolahBerandaRoute
   '/laporan': typeof AuthenticatedSekolahLaporanRoute
   '/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/pengaturan': typeof AuthenticatedSekolahPengaturanRoute
   '/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
   '/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
   '/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/keuangan/tagihan': typeof AuthenticatedSekolahKeuanganTagihanRoute
   '/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
   '/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
   '/absensi': typeof AuthenticatedSekolahAbsensiIndexRoute
@@ -186,9 +204,11 @@ export interface FileRoutesById {
   '/_authenticated/_sekolah/beranda': typeof AuthenticatedSekolahBerandaRoute
   '/_authenticated/_sekolah/laporan': typeof AuthenticatedSekolahLaporanRoute
   '/_authenticated/_sekolah/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/_authenticated/_sekolah/pengaturan': typeof AuthenticatedSekolahPengaturanRoute
   '/_authenticated/_sekolah/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
   '/_authenticated/_sekolah/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
   '/_authenticated/_sekolah/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/_authenticated/_sekolah/keuangan/tagihan': typeof AuthenticatedSekolahKeuanganTagihanRoute
   '/_authenticated/_sekolah/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
   '/_authenticated/_sekolah/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
   '/_authenticated/_sekolah/absensi/': typeof AuthenticatedSekolahAbsensiIndexRoute
@@ -207,9 +227,11 @@ export interface FileRouteTypes {
     | '/beranda'
     | '/laporan'
     | '/nilai'
+    | '/pengaturan'
     | '/absensi/rekap'
     | '/keuangan/bayar'
     | '/keuangan/kas'
+    | '/keuangan/tagihan'
     | '/siswa/impor'
     | '/siswa/naik-kelas'
     | '/absensi/'
@@ -225,9 +247,11 @@ export interface FileRouteTypes {
     | '/beranda'
     | '/laporan'
     | '/nilai'
+    | '/pengaturan'
     | '/absensi/rekap'
     | '/keuangan/bayar'
     | '/keuangan/kas'
+    | '/keuangan/tagihan'
     | '/siswa/impor'
     | '/siswa/naik-kelas'
     | '/absensi'
@@ -246,9 +270,11 @@ export interface FileRouteTypes {
     | '/_authenticated/_sekolah/beranda'
     | '/_authenticated/_sekolah/laporan'
     | '/_authenticated/_sekolah/nilai'
+    | '/_authenticated/_sekolah/pengaturan'
     | '/_authenticated/_sekolah/absensi/rekap'
     | '/_authenticated/_sekolah/keuangan/bayar'
     | '/_authenticated/_sekolah/keuangan/kas'
+    | '/_authenticated/_sekolah/keuangan/tagihan'
     | '/_authenticated/_sekolah/siswa/impor'
     | '/_authenticated/_sekolah/siswa/naik-kelas'
     | '/_authenticated/_sekolah/absensi/'
@@ -336,6 +362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSekolahNilaiRouteImport
       parentRoute: typeof AuthenticatedSekolahRouteRoute
     }
+    '/_authenticated/_sekolah/pengaturan': {
+      id: '/_authenticated/_sekolah/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof AuthenticatedSekolahPengaturanRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
     '/_authenticated/_sekolah/absensi/': {
       id: '/_authenticated/_sekolah/absensi/'
       path: '/absensi'
@@ -369,6 +402,13 @@ declare module '@tanstack/react-router' {
       path: '/kas'
       fullPath: '/keuangan/kas'
       preLoaderRoute: typeof AuthenticatedSekolahKeuanganKasRouteImport
+      parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan/tagihan': {
+      id: '/_authenticated/_sekolah/keuangan/tagihan'
+      path: '/tagihan'
+      fullPath: '/keuangan/tagihan'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganTagihanRouteImport
       parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
     }
     '/_authenticated/_sekolah/siswa/': {
@@ -405,6 +445,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedSekolahKeuanganRouteRouteChildren {
   AuthenticatedSekolahKeuanganBayarRoute: typeof AuthenticatedSekolahKeuanganBayarRoute
   AuthenticatedSekolahKeuanganKasRoute: typeof AuthenticatedSekolahKeuanganKasRoute
+  AuthenticatedSekolahKeuanganTagihanRoute: typeof AuthenticatedSekolahKeuanganTagihanRoute
   AuthenticatedSekolahKeuanganIndexRoute: typeof AuthenticatedSekolahKeuanganIndexRoute
   AuthenticatedSekolahKeuanganKuitansiIdRoute: typeof AuthenticatedSekolahKeuanganKuitansiIdRoute
 }
@@ -414,6 +455,8 @@ const AuthenticatedSekolahKeuanganRouteRouteChildren: AuthenticatedSekolahKeuang
     AuthenticatedSekolahKeuanganBayarRoute:
       AuthenticatedSekolahKeuanganBayarRoute,
     AuthenticatedSekolahKeuanganKasRoute: AuthenticatedSekolahKeuanganKasRoute,
+    AuthenticatedSekolahKeuanganTagihanRoute:
+      AuthenticatedSekolahKeuanganTagihanRoute,
     AuthenticatedSekolahKeuanganIndexRoute:
       AuthenticatedSekolahKeuanganIndexRoute,
     AuthenticatedSekolahKeuanganKuitansiIdRoute:
@@ -430,6 +473,7 @@ interface AuthenticatedSekolahRouteRouteChildren {
   AuthenticatedSekolahBerandaRoute: typeof AuthenticatedSekolahBerandaRoute
   AuthenticatedSekolahLaporanRoute: typeof AuthenticatedSekolahLaporanRoute
   AuthenticatedSekolahNilaiRoute: typeof AuthenticatedSekolahNilaiRoute
+  AuthenticatedSekolahPengaturanRoute: typeof AuthenticatedSekolahPengaturanRoute
   AuthenticatedSekolahAbsensiRekapRoute: typeof AuthenticatedSekolahAbsensiRekapRoute
   AuthenticatedSekolahSiswaImporRoute: typeof AuthenticatedSekolahSiswaImporRoute
   AuthenticatedSekolahSiswaNaikKelasRoute: typeof AuthenticatedSekolahSiswaNaikKelasRoute
@@ -444,6 +488,7 @@ const AuthenticatedSekolahRouteRouteChildren: AuthenticatedSekolahRouteRouteChil
     AuthenticatedSekolahBerandaRoute: AuthenticatedSekolahBerandaRoute,
     AuthenticatedSekolahLaporanRoute: AuthenticatedSekolahLaporanRoute,
     AuthenticatedSekolahNilaiRoute: AuthenticatedSekolahNilaiRoute,
+    AuthenticatedSekolahPengaturanRoute: AuthenticatedSekolahPengaturanRoute,
     AuthenticatedSekolahAbsensiRekapRoute:
       AuthenticatedSekolahAbsensiRekapRoute,
     AuthenticatedSekolahSiswaImporRoute: AuthenticatedSekolahSiswaImporRoute,

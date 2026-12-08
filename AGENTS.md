@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- UI copy is Indonesian everyday language; money, dates and "today" go through `src/lib/format.ts` (Rupiah, Indonesian dates, WIB). Why: one place keeps formats consistent.
+- Tenant data is read and written from the browser Supabase client and isolated by RLS on `school_id`; never filter tenants only in app code. Why: RLS is the security boundary.
+- Money-changing operations (recording/voiding payments, generating invoices) run as database functions, never as multi-step client writes. Why: they must be atomic and logged.
+- Signed-in pages live under `src/routes/_authenticated/_sekolah/` and read `sekolah`/`peran` from route context; onboarding (`/mulai`) sits outside that layout. Why: the layout redirects users without a finished school setup.
+- Deletes are soft (`deleted_at`) and always confirmed with `ConfirmDialog`. Why: school records must stay recoverable.
+- Lists read through the Data API use `fetchAll` from `src/lib/queries.ts`. Why: responses cap at 1000 rows.
+- Excel/PDF libraries are loaded with dynamic `import()` inside `src/lib/export.ts` only. Why: keeps them out of the first page load and off the server.
