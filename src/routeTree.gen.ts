@@ -10,33 +10,258 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedSekolahRouteRouteImport } from './routes/_authenticated/_sekolah/route'
+import { Route as AuthenticatedMulaiRouteImport } from './routes/_authenticated/mulai'
+import { Route as AuthenticatedSekolahBerandaRouteImport } from './routes/_authenticated/_sekolah/beranda'
+import { Route as AuthenticatedSekolahKeuanganRouteRouteImport } from './routes/_authenticated/_sekolah/keuangan/route'
+import { Route as AuthenticatedSekolahLaporanRouteImport } from './routes/_authenticated/_sekolah/laporan'
+import { Route as AuthenticatedSekolahNilaiRouteImport } from './routes/_authenticated/_sekolah/nilai'
+import { Route as AuthenticatedSekolahAbsensiIndexRouteImport } from './routes/_authenticated/_sekolah/absensi/index'
+import { Route as AuthenticatedSekolahAbsensiRekapRouteImport } from './routes/_authenticated/_sekolah/absensi/rekap'
+import { Route as AuthenticatedSekolahKeuanganIndexRouteImport } from './routes/_authenticated/_sekolah/keuangan/index'
+import { Route as AuthenticatedSekolahKeuanganBayarRouteImport } from './routes/_authenticated/_sekolah/keuangan/bayar'
+import { Route as AuthenticatedSekolahKeuanganKasRouteImport } from './routes/_authenticated/_sekolah/keuangan/kas'
+import { Route as AuthenticatedSekolahSiswaIndexRouteImport } from './routes/_authenticated/_sekolah/siswa/index'
+import { Route as AuthenticatedSekolahSiswaImporRouteImport } from './routes/_authenticated/_sekolah/siswa/impor'
+import { Route as AuthenticatedSekolahSiswaNaikKelasRouteImport } from './routes/_authenticated/_sekolah/siswa/naik-kelas'
+import { Route as AuthenticatedSekolahKeuanganKuitansiIdRouteImport } from './routes/_authenticated/_sekolah/keuangan/kuitansi.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedSekolahRouteRoute =
+  AuthenticatedSekolahRouteRouteImport.update({
+    id: '/_sekolah',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMulaiRoute = AuthenticatedMulaiRouteImport.update({
+  id: '/mulai',
+  path: '/mulai',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSekolahBerandaRoute =
+  AuthenticatedSekolahBerandaRouteImport.update({
+    id: '/beranda',
+    path: '/beranda',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganRouteRoute =
+  AuthenticatedSekolahKeuanganRouteRouteImport.update({
+    id: '/keuangan',
+    path: '/keuangan',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahLaporanRoute =
+  AuthenticatedSekolahLaporanRouteImport.update({
+    id: '/laporan',
+    path: '/laporan',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahNilaiRoute =
+  AuthenticatedSekolahNilaiRouteImport.update({
+    id: '/nilai',
+    path: '/nilai',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahAbsensiIndexRoute =
+  AuthenticatedSekolahAbsensiIndexRouteImport.update({
+    id: '/absensi/',
+    path: '/absensi/',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahAbsensiRekapRoute =
+  AuthenticatedSekolahAbsensiRekapRouteImport.update({
+    id: '/absensi/rekap',
+    path: '/absensi/rekap',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganIndexRoute =
+  AuthenticatedSekolahKeuanganIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganBayarRoute =
+  AuthenticatedSekolahKeuanganBayarRouteImport.update({
+    id: '/bayar',
+    path: '/bayar',
+    getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganKasRoute =
+  AuthenticatedSekolahKeuanganKasRouteImport.update({
+    id: '/kas',
+    path: '/kas',
+    getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
+  } as any)
+const AuthenticatedSekolahSiswaIndexRoute =
+  AuthenticatedSekolahSiswaIndexRouteImport.update({
+    id: '/siswa/',
+    path: '/siswa/',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahSiswaImporRoute =
+  AuthenticatedSekolahSiswaImporRouteImport.update({
+    id: '/siswa/impor',
+    path: '/siswa/impor',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahSiswaNaikKelasRoute =
+  AuthenticatedSekolahSiswaNaikKelasRouteImport.update({
+    id: '/siswa/naik-kelas',
+    path: '/siswa/naik-kelas',
+    getParentRoute: () => AuthenticatedSekolahRouteRoute,
+  } as any)
+const AuthenticatedSekolahKeuanganKuitansiIdRoute =
+  AuthenticatedSekolahKeuanganKuitansiIdRouteImport.update({
+    id: '/kuitansi/$id',
+    path: '/kuitansi/$id',
+    getParentRoute: () => AuthenticatedSekolahKeuanganRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/mulai': typeof AuthenticatedMulaiRoute
+  '/keuangan': typeof AuthenticatedSekolahKeuanganRouteRouteWithChildren
+  '/beranda': typeof AuthenticatedSekolahBerandaRoute
+  '/laporan': typeof AuthenticatedSekolahLaporanRoute
+  '/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
+  '/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
+  '/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
+  '/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
+  '/absensi/': typeof AuthenticatedSekolahAbsensiIndexRoute
+  '/keuangan/': typeof AuthenticatedSekolahKeuanganIndexRoute
+  '/siswa/': typeof AuthenticatedSekolahSiswaIndexRoute
+  '/keuangan/kuitansi/$id': typeof AuthenticatedSekolahKeuanganKuitansiIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/mulai': typeof AuthenticatedMulaiRoute
+  '/beranda': typeof AuthenticatedSekolahBerandaRoute
+  '/laporan': typeof AuthenticatedSekolahLaporanRoute
+  '/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
+  '/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
+  '/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
+  '/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
+  '/absensi': typeof AuthenticatedSekolahAbsensiIndexRoute
+  '/keuangan': typeof AuthenticatedSekolahKeuanganIndexRoute
+  '/siswa': typeof AuthenticatedSekolahSiswaIndexRoute
+  '/keuangan/kuitansi/$id': typeof AuthenticatedSekolahKeuanganKuitansiIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/_sekolah': typeof AuthenticatedSekolahRouteRouteWithChildren
+  '/_authenticated/mulai': typeof AuthenticatedMulaiRoute
+  '/_authenticated/_sekolah/keuangan': typeof AuthenticatedSekolahKeuanganRouteRouteWithChildren
+  '/_authenticated/_sekolah/beranda': typeof AuthenticatedSekolahBerandaRoute
+  '/_authenticated/_sekolah/laporan': typeof AuthenticatedSekolahLaporanRoute
+  '/_authenticated/_sekolah/nilai': typeof AuthenticatedSekolahNilaiRoute
+  '/_authenticated/_sekolah/absensi/rekap': typeof AuthenticatedSekolahAbsensiRekapRoute
+  '/_authenticated/_sekolah/keuangan/bayar': typeof AuthenticatedSekolahKeuanganBayarRoute
+  '/_authenticated/_sekolah/keuangan/kas': typeof AuthenticatedSekolahKeuanganKasRoute
+  '/_authenticated/_sekolah/siswa/impor': typeof AuthenticatedSekolahSiswaImporRoute
+  '/_authenticated/_sekolah/siswa/naik-kelas': typeof AuthenticatedSekolahSiswaNaikKelasRoute
+  '/_authenticated/_sekolah/absensi/': typeof AuthenticatedSekolahAbsensiIndexRoute
+  '/_authenticated/_sekolah/keuangan/': typeof AuthenticatedSekolahKeuanganIndexRoute
+  '/_authenticated/_sekolah/siswa/': typeof AuthenticatedSekolahSiswaIndexRoute
+  '/_authenticated/_sekolah/keuangan/kuitansi/$id': typeof AuthenticatedSekolahKeuanganKuitansiIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/mulai'
+    | '/keuangan'
+    | '/beranda'
+    | '/laporan'
+    | '/nilai'
+    | '/absensi/rekap'
+    | '/keuangan/bayar'
+    | '/keuangan/kas'
+    | '/siswa/impor'
+    | '/siswa/naik-kelas'
+    | '/absensi/'
+    | '/keuangan/'
+    | '/siswa/'
+    | '/keuangan/kuitansi/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/mulai'
+    | '/beranda'
+    | '/laporan'
+    | '/nilai'
+    | '/absensi/rekap'
+    | '/keuangan/bayar'
+    | '/keuangan/kas'
+    | '/siswa/impor'
+    | '/siswa/naik-kelas'
+    | '/absensi'
+    | '/keuangan'
+    | '/siswa'
+    | '/keuangan/kuitansi/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/_sekolah'
+    | '/_authenticated/mulai'
+    | '/_authenticated/_sekolah/keuangan'
+    | '/_authenticated/_sekolah/beranda'
+    | '/_authenticated/_sekolah/laporan'
+    | '/_authenticated/_sekolah/nilai'
+    | '/_authenticated/_sekolah/absensi/rekap'
+    | '/_authenticated/_sekolah/keuangan/bayar'
+    | '/_authenticated/_sekolah/keuangan/kas'
+    | '/_authenticated/_sekolah/siswa/impor'
+    | '/_authenticated/_sekolah/siswa/naik-kelas'
+    | '/_authenticated/_sekolah/absensi/'
+    | '/_authenticated/_sekolah/keuangan/'
+    | '/_authenticated/_sekolah/siswa/'
+    | '/_authenticated/_sekolah/keuangan/kuitansi/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +273,210 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_sekolah': {
+      id: '/_authenticated/_sekolah'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedSekolahRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mulai': {
+      id: '/_authenticated/mulai'
+      path: '/mulai'
+      fullPath: '/mulai'
+      preLoaderRoute: typeof AuthenticatedMulaiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_sekolah/beranda': {
+      id: '/_authenticated/_sekolah/beranda'
+      path: '/beranda'
+      fullPath: '/beranda'
+      preLoaderRoute: typeof AuthenticatedSekolahBerandaRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan': {
+      id: '/_authenticated/_sekolah/keuangan'
+      path: '/keuangan'
+      fullPath: '/keuangan'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganRouteRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/laporan': {
+      id: '/_authenticated/_sekolah/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof AuthenticatedSekolahLaporanRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/nilai': {
+      id: '/_authenticated/_sekolah/nilai'
+      path: '/nilai'
+      fullPath: '/nilai'
+      preLoaderRoute: typeof AuthenticatedSekolahNilaiRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/absensi/': {
+      id: '/_authenticated/_sekolah/absensi/'
+      path: '/absensi'
+      fullPath: '/absensi/'
+      preLoaderRoute: typeof AuthenticatedSekolahAbsensiIndexRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/absensi/rekap': {
+      id: '/_authenticated/_sekolah/absensi/rekap'
+      path: '/absensi/rekap'
+      fullPath: '/absensi/rekap'
+      preLoaderRoute: typeof AuthenticatedSekolahAbsensiRekapRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan/': {
+      id: '/_authenticated/_sekolah/keuangan/'
+      path: '/'
+      fullPath: '/keuangan/'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganIndexRouteImport
+      parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan/bayar': {
+      id: '/_authenticated/_sekolah/keuangan/bayar'
+      path: '/bayar'
+      fullPath: '/keuangan/bayar'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganBayarRouteImport
+      parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan/kas': {
+      id: '/_authenticated/_sekolah/keuangan/kas'
+      path: '/kas'
+      fullPath: '/keuangan/kas'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganKasRouteImport
+      parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
+    }
+    '/_authenticated/_sekolah/siswa/': {
+      id: '/_authenticated/_sekolah/siswa/'
+      path: '/siswa'
+      fullPath: '/siswa/'
+      preLoaderRoute: typeof AuthenticatedSekolahSiswaIndexRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/siswa/impor': {
+      id: '/_authenticated/_sekolah/siswa/impor'
+      path: '/siswa/impor'
+      fullPath: '/siswa/impor'
+      preLoaderRoute: typeof AuthenticatedSekolahSiswaImporRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/siswa/naik-kelas': {
+      id: '/_authenticated/_sekolah/siswa/naik-kelas'
+      path: '/siswa/naik-kelas'
+      fullPath: '/siswa/naik-kelas'
+      preLoaderRoute: typeof AuthenticatedSekolahSiswaNaikKelasRouteImport
+      parentRoute: typeof AuthenticatedSekolahRouteRoute
+    }
+    '/_authenticated/_sekolah/keuangan/kuitansi/$id': {
+      id: '/_authenticated/_sekolah/keuangan/kuitansi/$id'
+      path: '/kuitansi/$id'
+      fullPath: '/keuangan/kuitansi/$id'
+      preLoaderRoute: typeof AuthenticatedSekolahKeuanganKuitansiIdRouteImport
+      parentRoute: typeof AuthenticatedSekolahKeuanganRouteRoute
+    }
   }
 }
 
+interface AuthenticatedSekolahKeuanganRouteRouteChildren {
+  AuthenticatedSekolahKeuanganBayarRoute: typeof AuthenticatedSekolahKeuanganBayarRoute
+  AuthenticatedSekolahKeuanganKasRoute: typeof AuthenticatedSekolahKeuanganKasRoute
+  AuthenticatedSekolahKeuanganIndexRoute: typeof AuthenticatedSekolahKeuanganIndexRoute
+  AuthenticatedSekolahKeuanganKuitansiIdRoute: typeof AuthenticatedSekolahKeuanganKuitansiIdRoute
+}
+
+const AuthenticatedSekolahKeuanganRouteRouteChildren: AuthenticatedSekolahKeuanganRouteRouteChildren =
+  {
+    AuthenticatedSekolahKeuanganBayarRoute:
+      AuthenticatedSekolahKeuanganBayarRoute,
+    AuthenticatedSekolahKeuanganKasRoute: AuthenticatedSekolahKeuanganKasRoute,
+    AuthenticatedSekolahKeuanganIndexRoute:
+      AuthenticatedSekolahKeuanganIndexRoute,
+    AuthenticatedSekolahKeuanganKuitansiIdRoute:
+      AuthenticatedSekolahKeuanganKuitansiIdRoute,
+  }
+
+const AuthenticatedSekolahKeuanganRouteRouteWithChildren =
+  AuthenticatedSekolahKeuanganRouteRoute._addFileChildren(
+    AuthenticatedSekolahKeuanganRouteRouteChildren,
+  )
+
+interface AuthenticatedSekolahRouteRouteChildren {
+  AuthenticatedSekolahKeuanganRouteRoute: typeof AuthenticatedSekolahKeuanganRouteRouteWithChildren
+  AuthenticatedSekolahBerandaRoute: typeof AuthenticatedSekolahBerandaRoute
+  AuthenticatedSekolahLaporanRoute: typeof AuthenticatedSekolahLaporanRoute
+  AuthenticatedSekolahNilaiRoute: typeof AuthenticatedSekolahNilaiRoute
+  AuthenticatedSekolahAbsensiRekapRoute: typeof AuthenticatedSekolahAbsensiRekapRoute
+  AuthenticatedSekolahSiswaImporRoute: typeof AuthenticatedSekolahSiswaImporRoute
+  AuthenticatedSekolahSiswaNaikKelasRoute: typeof AuthenticatedSekolahSiswaNaikKelasRoute
+  AuthenticatedSekolahAbsensiIndexRoute: typeof AuthenticatedSekolahAbsensiIndexRoute
+  AuthenticatedSekolahSiswaIndexRoute: typeof AuthenticatedSekolahSiswaIndexRoute
+}
+
+const AuthenticatedSekolahRouteRouteChildren: AuthenticatedSekolahRouteRouteChildren =
+  {
+    AuthenticatedSekolahKeuanganRouteRoute:
+      AuthenticatedSekolahKeuanganRouteRouteWithChildren,
+    AuthenticatedSekolahBerandaRoute: AuthenticatedSekolahBerandaRoute,
+    AuthenticatedSekolahLaporanRoute: AuthenticatedSekolahLaporanRoute,
+    AuthenticatedSekolahNilaiRoute: AuthenticatedSekolahNilaiRoute,
+    AuthenticatedSekolahAbsensiRekapRoute:
+      AuthenticatedSekolahAbsensiRekapRoute,
+    AuthenticatedSekolahSiswaImporRoute: AuthenticatedSekolahSiswaImporRoute,
+    AuthenticatedSekolahSiswaNaikKelasRoute:
+      AuthenticatedSekolahSiswaNaikKelasRoute,
+    AuthenticatedSekolahAbsensiIndexRoute:
+      AuthenticatedSekolahAbsensiIndexRoute,
+    AuthenticatedSekolahSiswaIndexRoute: AuthenticatedSekolahSiswaIndexRoute,
+  }
+
+const AuthenticatedSekolahRouteRouteWithChildren =
+  AuthenticatedSekolahRouteRoute._addFileChildren(
+    AuthenticatedSekolahRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedSekolahRouteRoute: typeof AuthenticatedSekolahRouteRouteWithChildren
+  AuthenticatedMulaiRoute: typeof AuthenticatedMulaiRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedSekolahRouteRoute: AuthenticatedSekolahRouteRouteWithChildren,
+  AuthenticatedMulaiRoute: AuthenticatedMulaiRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
